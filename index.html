@@ -104,6 +104,7 @@
     font-size: 15px;
     color: var(--ink-2);
     line-height: 1.62;
+    word-break: keep-all;
   }
 
   .lead b { color: var(--ink); font-weight: 700; }
@@ -1045,32 +1046,32 @@
     try { ctx.letterSpacing = '12px'; } catch (e) {}
     ctx.font = font(25, '700');
     ctx.fillStyle = tint(accent, 0.35);
-    ctx.fillText('MBTI 성격 유형 검사', W / 2, 162);
+    ctx.fillText('MBTI 성격 유형 검사', W / 2, 158);
 
     try { ctx.letterSpacing = '0px'; } catch (e) {}
 
     // 이름
     ctx.font = font(44, '700');
     ctx.fillStyle = '#6E6459';
-    ctx.fillText(name + ' 님의 MBTI는', W / 2, 246);
+    ctx.fillText(name + ' 님의 MBTI는', W / 2, 232);
 
     // 유형 4글자
     try { ctx.letterSpacing = '10px'; } catch (e) {}
-    ctx.font = font(196, '900');
+    ctx.font = font(180, '900');
     ctx.fillStyle = accent;
-    ctx.fillText(result.type, W / 2 + 5, 468);
+    ctx.fillText(result.type, W / 2 + 5, 424);
     try { ctx.letterSpacing = '0px'; } catch (e) {}
 
     // 별명
-    ctx.font = font(42, '700');
+    ctx.font = font(40, '700');
     ctx.fillStyle = '#3B342D';
-    ctx.fillText(meta.emoji + '  ' + meta.nick, W / 2, 566);
+    ctx.fillText(meta.emoji + '  ' + meta.nick, W / 2, 516);
 
     // 요약 문구
-    ctx.font = font(31, '500');
+    ctx.font = font(30, '500');
     ctx.fillStyle = '#8B8074';
     var sumLines = wrapText(ctx, '“' + meta.summary + '”', 800).slice(0, 2);
-    var sy = 646;
+    var sy = 584;
     sumLines.forEach(function (line) {
       ctx.fillText(line, W / 2, sy);
       sy += 44;
@@ -1080,13 +1081,13 @@
     ctx.strokeStyle = tint(accent, 0.55);
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(W / 2 - 140, 726);
-    ctx.lineTo(W / 2 + 140, 726);
+    ctx.moveTo(W / 2 - 140, 664);
+    ctx.lineTo(W / 2 + 140, 664);
     ctx.stroke();
 
     // 4개 지표 막대
     var barX = 120, barW = W - 240; // 120 ~ 960
-    var rowTop = 758, rowGap = 88;
+    var rowTop = 714, rowGap = 104;
     for (var i = 0; i < result.axes.length; i++) {
       var ax = result.axes[i];
       var y0 = rowTop + i * rowGap;
@@ -1122,36 +1123,36 @@
       ctx.restore();
 
       // 퍼센트
-      ctx.font = font(25, '700');
+      ctx.font = font(24, '700');
       ctx.textAlign = 'left';
       ctx.fillStyle = leftOn ? accent : '#B6AB9F';
-      ctx.fillText(ax.leftPct + '%', barX, y0 + 62);
+      ctx.fillText(ax.leftPct + '%', barX, y0 + 58);
       ctx.textAlign = 'right';
       ctx.fillStyle = leftOn ? '#B6AB9F' : accent;
-      ctx.fillText(ax.rightPct + '%', barX + barW, y0 + 62);
+      ctx.fillText(ax.rightPct + '%', barX + barW, y0 + 58);
     }
 
     // 잘 맞는 유형
     ctx.textAlign = 'center';
     ctx.font = font(26, '600');
     ctx.fillStyle = '#A2968A';
-    ctx.fillText('잘 맞는 유형  ' + meta.match, W / 2, 1128);
+    ctx.fillText('잘 맞는 유형  ' + meta.match, W / 2, 1132);
 
     // 푸터
     ctx.strokeStyle = '#EDE6DE';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(120, 1166);
-    ctx.lineTo(W - 120, 1166);
+    ctx.moveTo(120, 1170);
+    ctx.lineTo(W - 120, 1170);
     ctx.stroke();
 
-    ctx.font = font(29, '700');
+    ctx.font = font(30, '700');
     ctx.fillStyle = accent;
-    ctx.fillText(APP_SHORT, W / 2, 1210);
+    ctx.fillText(APP_SHORT, W / 2, 1214);
 
     ctx.font = font(23, '500');
     ctx.fillStyle = '#B6AB9F';
-    ctx.fillText('친구에게 링크를 보내 결과를 비교해 보세요', W / 2, 1248);
+    ctx.fillText('친구에게 링크를 보내 결과를 비교해 보세요', W / 2, 1252);
 
     // 이미지 미리보기 + 저장/공유용 데이터
     resultDataUrl = canvas.toDataURL('image/png');
