@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MBTI 성격 유형 검사 · 친구와 결과 비교하기</title>
+<meta name="description" content="20문항, 3분이면 끝나는 MBTI 성격 유형 검사. 이름을 넣으면 결과를 카드 이미지로 만들어 저장하고 친구와 비교할 수 있어요." />
+<link rel="canonical" href="https://junemoe-jeong.github.io/mbti-test/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MBTI 성격 유형 검사" />
+<meta property="og:title" content="MBTI 성격 유형 검사 — 내 결과를 카드로 저장해 친구와 비교해요" />
+<meta property="og:description" content="20문항, 3분이면 끝. 이름을 넣으면 결과 카드 이미지로 만들어 드려요." />
+<meta property="og:url" content="https://junemoe-jeong.github.io/mbti-test/" />
+<meta property="og:image" content="https://junemoe-jeong.github.io/mbti-test/images/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="MBTI 성격 유형 검사 — 결과 카드를 친구와 비교해 보세요" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MBTI 성격 유형 검사 — 내 결과를 카드로 저장해 친구와 비교해요" />
+<meta name="twitter:description" content="20문항, 3분이면 끝. 이름을 넣으면 결과 카드 이미지로 만들어 드려요." />
+<meta name="twitter:image" content="https://junemoe-jeong.github.io/mbti-test/images/og.jpg" />
+<meta name="theme-color" content="#FBF7F2" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236D5AE6'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #FBF7F2;
+    --ink: #2C2723;
+    --ink-2: #6B6259;
+    --ink-3: #A2968A;
+    --line: #F0EAE2;
+    --accent: #6D5AE6;
+    --accent-2: #8B7CF6;
+    --accent-soft: #EFECFE;
+    --card: #FFFFFF;
+    --shadow: 0 10px 30px rgba(86, 63, 40, .08), 0 1px 2px rgba(86, 63, 40, .04);
+  }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 70% at 50% -10%, #FFF0E4 0%, rgba(255, 240, 228, 0) 62%),
+      radial-gradient(100% 58% at 50% 108%, #EAF0FF 0%, rgba(234, 240, 255, 0) 58%),
+      var(--bg);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 20px 16px 44px;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeUp .34s cubic-bezier(.2, .7, .3, 1) both; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+
+  /* ---------- 시작 화면 ---------- */
+  .hero {
+    text-align: center;
+    padding: 34px 22px 26px;
+    background: linear-gradient(165deg, #FFF7F1 0%, #FFFFFF 58%);
+  }
+
+  .hero-emoji {
+    font-size: 54px;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.62;
+  }
+
+  .lead b { color: var(--ink); font-weight: 700; }
+
+  .field { display: block; text-align: left; margin-top: 26px; }
+
+  .field > span {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-bottom: 8px;
+  }
+
+  .field input {
+    width: 100%;
+    height: 56px;
+    padding: 0 18px;
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    background: #FDFBF9;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .18s, background .18s, box-shadow .18s;
+  }
+
+  .field input::placeholder { color: #C3B8AC; font-weight: 500; }
+
+  .field input:focus {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .error {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #D1435B;
+    text-align: left;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 16px;
+    background: #F3EEE8;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: transform .12s ease, filter .18s ease, background .18s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .btn:active { transform: scale(.985); }
+
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(77, 60, 200, .22);
+  }
+
+  .btn.big { margin-top: 18px; min-height: 58px; font-size: 17.5px; }
+
+  .btn.ghost {
+    background: #F7F3EE;
+    color: var(--ink-2);
+  }
+
+  .btn.small { min-height: 46px; font-size: 15px; border-radius: 14px; }
+
+  .share-card { text-align: center; padding: 22px; }
+
+  .share-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+  }
+
+  .url {
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-3);
+    word-break: break-all;
+  }
+
+  .disclaimer {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 검사 화면 ---------- */
+  .quiz-head { padding: 4px 4px 14px; }
+
+  .progress-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .progress-meta #qPct { color: var(--ink-3); font-weight: 600; }
+
+  .progress {
+    height: 8px;
+    border-radius: 999px;
+    background: #EDE6DD;
+    overflow: hidden;
+  }
+
+  .progress > span {
+    display: block;
+    height: 100%;
+    width: 5%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    transition: width .3s cubic-bezier(.3, .8, .3, 1);
+  }
+
+  .quiz-card { padding: 26px 20px 20px; }
+
+  .q-num {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .q-text {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.48;
+    letter-spacing: -0.025em;
+    min-height: 88px;
+    word-break: keep-all;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 22px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    background: #FFFDFB;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .16s, background .16s, transform .12s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .option:active { transform: scale(.99); }
+
+  .option .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #DCD2C7;
+    flex: 0 0 auto;
+    transition: border-color .16s, background .16s, box-shadow .16s;
+  }
+
+  .option.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .option.selected .dot {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+
+  .quiz-foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .quiz-foot .btn { width: auto; flex: 0 0 auto; padding: 0 16px; }
+
+  .hint { color: var(--ink-3); }
+  .hint.tiny { font-size: 12px; line-height: 1.4; }
+
+  /* ---------- 결과 화면 ---------- */
+  .result-card { text-align: center; padding: 26px 20px 22px; }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    color: var(--accent);
+    opacity: .85;
+  }
+
+  .result-name {
+    margin-top: 10px;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    word-break: break-all;
+  }
+
+  .type-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .type-emoji { font-size: 40px; line-height: 1; }
+
+  .type-code {
+    font-size: clamp(54px, 19vw, 82px);
+    font-weight: 900;
+    letter-spacing: .01em;
+    line-height: 1.05;
+    color: var(--accent);
+  }
+
+  .type-nick {
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .type-desc {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: var(--ink-2);
+    word-break: keep-all;
+  }
+
+  .axis-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .axis-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3);
+  }
+
+  .axis-head .on { color: var(--accent); }
+
+  .axis-track {
+    display: flex;
+    height: 12px;
+    margin: 7px 0 5px;
+    border-radius: 999px;
+    background: #EFE8E0;
+    overflow: hidden;
+  }
+
+  .axis-track span { display: block; height: 100%; }
+
+  .axis-pct {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .axis-pct .on { color: var(--accent); }
+
+  .panel {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, var(--accent-soft), #FFFFFF 90%);
+    text-align: left;
+  }
+
+  .panel h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .panel ul { margin: 0; padding-left: 18px; }
+
+  .panel li {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .match-line {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .match-line strong { color: var(--ink); font-weight: 800; }
+
+  .preview-card { padding: 20px 16px 16px; }
+
+  .preview-card h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    padding-left: 4px;
+  }
+
+  .preview-card .hint { display: block; font-size: 12.5px; margin-bottom: 12px; padding-left: 4px; }
+
+  .img-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #F4EFE9;
+    box-shadow: 0 6px 18px rgba(86, 63, 40, .10);
+  }
+
+  .img-wrap img { display: block; width: 100%; height: auto; }
+
+  .actions { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+
+  /* ---------- 토스트 ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 20px);
+    max-width: calc(100% - 40px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(38, 32, 27, .93);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+    z-index: 50;
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001s !important; transition-duration: .001s !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 1. 시작 화면 -->
+  <section class="screen active" id="screen-start">
+    <div class="card hero">
+      <div class="hero-emoji" aria-hidden="true">🧠</div>
+      <h1>MBTI 성격 유형 검사</h1>
+      <p class="lead">20문항, 3분이면 끝나요.<br />이름을 넣으면 결과를 <b>카드 이미지</b>로 만들어 드려요.</p>
+
+      <label class="field" for="nameInput">
+        <span>이름 또는 닉네임</span>
+        <input id="nameInput" type="text" maxlength="12" placeholder="예: 준모" autocomplete="nickname" enterkeyhint="go" aria-describedby="nameError" />
+      </label>
+      <p class="error" id="nameError" role="alert" hidden>이름을 1~12자로 입력해 주세요.</p>
+
+      <button class="btn primary big" id="btnStart" type="button">검사 시작하기</button>
+    </div>
+
+    <div class="card share-card">
+      <h3>친구들과 링크를 공유해<br />서로의 결과를 비교해 보세요</h3>
+      <p class="url" id="shareUrl">junemoe-jeong.github.io/mbti-test</p>
+      <button class="btn ghost small" id="btnCopyLink" type="button">검사 링크 복사</button>
+    </div>
+
+    <p class="disclaimer">재미로 보는 간이 검사입니다.<br />공식 MBTI® 검사나 심리 진단이 아니에요.</p>
+  </section>
+
+  <!-- 2. 검사 화면 -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-head">
+      <div class="progress-meta">
+        <span id="qCount">1 / 20</span>
+        <span id="qPct">5%</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1" aria-label="검사 진행률">
+        <span id="qBar"></span>
+      </div>
+    </div>
+
+    <div class="card quiz-card">
+      <p class="q-num" id="qNum">Q1</p>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="options" id="qOptions" role="group" aria-label="답변 선택"></div>
+    </div>
+
+    <div class="quiz-foot">
+      <button class="btn ghost small" id="btnPrev" type="button">← 이전 문항</button>
+      <span class="hint tiny">정답은 없어요.<br />끌리는 쪽으로 골라 주세요.</span>
+    </div>
+  </section>
+
+  <!-- 3. 결과 화면 -->
+  <section class="screen" id="screen-result">
+    <div class="card result-card">
+      <p class="eyebrow">검사 결과</p>
+      <p class="result-name"><span id="rName">이름</span> 님의 MBTI는</p>
+      <div class="type-row">
+        <span class="type-emoji" id="rEmoji" aria-hidden="true">🎈</span>
+        <h2 class="type-code" id="rType">ENFP</h2>
+      </div>
+      <p class="type-nick" id="rNick"></p>
+      <p class="type-desc" id="rDesc"></p>
+
+      <div class="axis-list" id="rAxes"></div>
+
+      <div class="panel">
+        <h3>이런 점이 강해요</h3>
+        <ul id="rStrengths"></ul>
+      </div>
+
+      <p class="match-line">잘 맞는 유형 <strong id="rMatch"></strong></p>
+    </div>
+
+    <div class="card preview-card">
+      <h3>결과 카드 미리보기</h3>
+      <span class="hint">이미지를 길게 눌러 저장할 수도 있어요.</span>
+      <div class="img-wrap">
+        <img id="resultImg" width="1080" height="1350" alt="이름과 MBTI 결과가 담긴 결과 카드 이미지" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="btnSave" type="button">결과 이미지 저장</button>
+      <button class="btn" id="btnShare" type="button">이미지·결과 공유</button>
+      <button class="btn ghost" id="btnCopyResult" type="button">검사 링크 복사</button>
+      <button class="btn ghost" id="btnRestart" type="button">다시 하기</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="cardCanvas" width="1080" height="1350" style="display:none"></canvas>
+
+<script>
+(function () {
+  'use strict';
+
+  var APP_URL = 'https://junemoe-jeong.github.io/mbti-test/';
+  var APP_SHORT = 'junemoe-jeong.github.io/mbti-test';
+
+  /* ---------------- 16유형 데이터 ---------------- */
+  var TYPES = {
+    ISTJ: { nick: '청렴결백한 논리주의자', emoji: '🧭', color: '#31577E',
+      desc: '한번 맡은 일은 조용히, 끝까지 해내는 사람. 약속과 원칙을 가볍게 넘기지 않아 주변에서 가장 믿음직한 축이 됩니다.',
+      strengths: ['꼼꼼한 마감과 책임감', '약속을 지키는 신뢰', '현실적인 문제 해결'],
+      match: 'ESFP · ENFP', summary: '말보다 결과로 신뢰를 쌓는 사람' },
+    ISFJ: { nick: '용감한 수호자', emoji: '🛡️', color: '#4A7C6F',
+      desc: '상대의 필요를 먼저 알아채고 조용히 챙기는 사람. 티 내지 않지만, 사람들이 가장 의지하는 자리에 서 있습니다.',
+      strengths: ['먼저 알아채는 세심함', '곁을 지키는 책임감', '섬세한 기억과 정리'],
+      match: 'ESTP · ESFP', summary: '조용히, 그러나 단단하게 사람을 지키는 사람' },
+    INFJ: { nick: '선의의 옹호자', emoji: '🌙', color: '#4B4E9B',
+      desc: '사람의 마음을 깊이 읽고 그 안에서 의미를 찾는 사람. 겉으로는 조용해도 속에는 분명한 신념이 있습니다.',
+      strengths: ['깊이 있는 공감', '사람을 꿰뚫는 통찰', '조용하지만 단단한 실행'],
+      match: 'ENFP · ENTP', summary: '조용한 마음속에 분명한 신념을 가진 사람' },
+    INTJ: { nick: '용의주도한 전략가', emoji: '♟️', color: '#2E3A59',
+      desc: '목표가 정해지면 지도를 그리고 끝까지 밀고 나가는 사람. 남들이 지나치는 패턴을 혼자 오래 들여다봅니다.',
+      strengths: ['장기적인 계획력', '흔들리지 않는 판단', '군더더기 없는 효율'],
+      match: 'ENFP · ENTP', summary: '멀리 보고 조용히 해내는 사람' },
+    ISTP: { nick: '만능 재주꾼', emoji: '🛠️', color: '#4A5568',
+      desc: '말보다 손이 먼저 움직이는 사람. 문제가 생기면 감정보다 원인부터 들여다보고 이내 해결해 냅니다.',
+      strengths: ['빠른 상황 판단', '도구를 다루는 손재주', '침착한 문제 해결'],
+      match: 'ESFJ · ESTJ', summary: '말없이 문제를 해결해 버리는 사람' },
+    ISFP: { nick: '호기심 많은 예술가', emoji: '🎨', color: '#C2703D',
+      desc: '자기만의 감각을 조용히 지키는 사람. 화려하지 않아도 그 사람만의 색이 분명히 있습니다.',
+      strengths: ['섬세한 감각', '지금을 즐기는 힘', '말없는 따뜻한 배려'],
+      match: 'ESFJ · ENFJ', summary: '자기만의 색으로 세상을 보는 사람' },
+    INFP: { nick: '열정적인 중재자', emoji: '🕊️', color: '#5B8C5A',
+      desc: '마음속에 이상을 품고 사람과 세상을 진심으로 아끼는 사람. 겉은 부드러워도 신념 앞에서는 물러서지 않습니다.',
+      strengths: ['진심에서 나오는 공감', '풍부한 상상과 표현', '사람을 믿는 마음'],
+      match: 'ENFJ · ENTJ', summary: '부드럽지만 신념은 단단한 사람' },
+    INTP: { nick: '논리적인 사색가', emoji: '🔬', color: '#3F6D8C',
+      desc: "'왜 그럴까'를 놓지 못하는 사람. 답을 외우기보다 더 나은 질문을 찾는 과정을 즐깁니다.",
+      strengths: ['논리적인 분석', '독창적인 아이디어', '끝없는 호기심'],
+      match: 'ENTJ · ESTJ', summary: '답보다 좋은 질문을 찾는 사람' },
+    ESTP: { nick: '모험을 즐기는 사업가', emoji: '🏄', color: '#D2691E',
+      desc: '일단 부딪혀 보고 길을 만드는 사람. 머뭇거릴 시간에 몸이 먼저 나가고, 현장에서 답을 찾습니다.',
+      strengths: ['망설임 없는 실행력', '현장에서 통하는 순발력', '분위기를 살리는 에너지'],
+      match: 'ISFJ · ISTJ', summary: '생각보다 발이 먼저 나가는 사람' },
+    ESFP: { nick: '자유로운 영혼의 연예인', emoji: '🎤', color: '#E0567A',
+      desc: '지금 이 순간을 즐길 줄 아는 사람. 그 사람이 있는 자리는 이상하게 밝아지고, 사람들이 모여듭니다.',
+      strengths: ['분위기를 밝히는 에너지', '솔직한 표현', '사람을 편하게 만드는 힘'],
+      match: 'ISFJ · ISTJ', summary: '있는 자리만으로 분위기가 밝아지는 사람' },
+    ENFP: { nick: '재기발랄한 활동가', emoji: '🎈', color: '#E08A1E',
+      desc: '새로운 것에 마음이 먼저 뛰는 사람. 사람과 아이디어를 이어 붙이다 보면 어느새 판이 커져 있습니다.',
+      strengths: ['넘치는 아이디어', '사람을 끌어당기는 온기', '빠른 공감과 응원'],
+      match: 'INFJ · INTJ', summary: '아이디어와 사람을 이어 붙이는 사람' },
+    ENTP: { nick: '뜨거운 논쟁을 즐기는 변론가', emoji: '💡', color: '#A05A9E',
+      desc: "익숙한 것에도 '왜?'를 던지는 사람. 토론은 싸움이 아니라 더 나은 답을 찾는 놀이라 여깁니다.",
+      strengths: ['순발력 있는 아이디어', '설득하는 말솜씨', '틀을 깨는 발상'],
+      match: 'INFJ · INTJ', summary: "늘 한 번 더 '왜?'를 묻는 사람" },
+    ESTJ: { nick: '엄격한 관리자', emoji: '📋', color: '#2F6B4F',
+      desc: '해야 할 일을 정리하고 사람을 움직여 끝내는 사람. 흐트러진 판을 금세 질서 있게 만들어 냅니다.',
+      strengths: ['확실한 실행과 마무리', '조직을 정리하는 힘', '끝까지 책임지는 태도'],
+      match: 'ISFP · ISTP', summary: '말한 것은 반드시 끝내는 사람' },
+    ESFJ: { nick: '사교적인 외교관', emoji: '🤝', color: '#D96C4B',
+      desc: '사람들 사이의 온도를 세심하게 살피는 사람. 누가 어색해하는지, 누가 빠졌는지 먼저 알아챕니다.',
+      strengths: ['분위기를 맞추는 감각', '먼저 챙기는 습관', '관계를 오래 가꾸는 힘'],
+      match: 'ISFP · ISTP', summary: '자리의 온도를 먼저 살피는 사람' },
+    ENFJ: { nick: '정의로운 사회운동가', emoji: '🌟', color: '#B5432F',
+      desc: '사람의 가능성을 먼저 보고 끌어올려 주는 사람. 함께하는 사람들이 그 사람 덕에 조금씩 더 커집니다.',
+      strengths: ['사람을 이끄는 온기', '격려와 설득', '공동체를 향한 책임'],
+      match: 'INFP · ISFP', summary: '사람의 가능성을 먼저 알아보는 사람' },
+    ENTJ: { nick: '대담한 통솔자', emoji: '👑', color: '#7A2E3A',
+      desc: '목표를 세우면 길을 만들고 사람을 모으는 사람. 복잡한 상황일수록 결단이 오히려 빨라집니다.',
+      strengths: ['결단력 있는 리더십', '큰 그림을 그리는 힘', '밀어붙이는 추진력'],
+      match: 'INFP · INTP', summary: '길이 없으면 만들어서라도 가는 사람' }
+  };
+
+  /* ---------------- 20문항 (지표별 5문항) ---------------- */
+  var AXES = [
+    { key: 'EI', left: 'E', right: 'I', leftName: '외향', rightName: '내향' },
+    { key: 'SN', left: 'S', right: 'N', leftName: '감각', rightName: '직관' },
+    { key: 'TF', left: 'T', right: 'F', leftName: '사고', rightName: '감정' },
+    { key: 'JP', left: 'J', right: 'P', leftName: '판단', rightName: '인식' }
+  ];
+
+  // dir: 1 = '매우 그렇다'가 왼쪽 지표(E/S/T/J), -1 = 오른쪽 지표(I/N/F/P)
+  var BY_AXIS = {
+    EI: [
+      { q: '주말에 약속이 비어 있으면, 집에 있기보다 누군가를 만나러 나가는 편이다.', dir: 1 },
+      { q: '처음 보는 사람들 사이에서도 먼저 말을 거는 쪽이다.', dir: 1 },
+      { q: '하루 종일 사람을 많이 만나면 기운이 빠져 혼자만의 시간이 간절해진다.', dir: -1 },
+      { q: '새로운 모임이 생기면 누가 오는지부터 궁금해진다.', dir: 1 },
+      { q: '생각을 정리할 때는 말로 꺼내기보다 머릿속에서 혼자 정리하는 편이다.', dir: -1 }
+    ],
+    SN: [
+      { q: '설명을 들을 때는 구체적인 예시와 순서가 있어야 이해가 잘 된다.', dir: 1 },
+      { q: '지금 눈에 보이지 않는 일도 상상해서 이야기로 풀어내는 걸 좋아한다.', dir: -1 },
+      { q: '여행이나 약속을 준비할 때 지도나 체크리스트를 꼼꼼히 챙기는 편이다.', dir: 1 },
+      { q: '사람을 볼 때 말투나 분위기 같은 미묘한 느낌을 먼저 읽는다.', dir: -1 },
+      { q: '대화할 때는 결론보다 실제로 있었던 구체적인 일이 먼저 궁금하다.', dir: 1 }
+    ],
+    TF: [
+      { q: '친구가 힘들다고 하면 위로보다 지금 할 수 있는 방법부터 이야기하게 된다.', dir: 1 },
+      { q: '결정을 내릴 때 기분보다 근거와 기준을 더 믿는다.', dir: 1 },
+      { q: '상대가 서운해할 것 같으면 옳은 말이라도 조금 돌려서 한다.', dir: -1 },
+      { q: '영화나 드라마를 보고 나면 등장인물의 감정에 한동안 잠겨 있곤 한다.', dir: -1 },
+      { q: '갈등이 생기면 누가 맞는지보다 서로 기분이 상하지 않는 게 먼저다.', dir: -1 }
+    ],
+    JP: [
+      { q: '일주일 계획이 미리 정해져 있으면 마음이 편하다.', dir: 1 },
+      { q: '마감이 다가와야 집중이 잘 되는 편이다.', dir: -1 },
+      { q: '여행에서 돌아오기 전날에는 짐을 미리 다 싸 둔다.', dir: 1 },
+      { q: '갑자기 일정이 바뀌어도 그 자리에서 유연하게 받아들이는 편이다.', dir: -1 },
+      { q: '할 일은 미뤄 두면 잠이 잘 오지 않는다.', dir: 1 }
+    ]
+  };
+
+  var QUESTIONS = [];
+  for (var b = 0; b < 5; b++) {
+    for (var a = 0; a < AXES.length; a++) {
+      var src = BY_AXIS[AXES[a].key][b];
+      QUESTIONS.push({ axis: AXES[a].key, dir: src.dir, text: src.q });
+    }
+  }
+
+  var OPTIONS = ['매우 그렇다', '약간 그렇다', '약간 아니다', '전혀 아니다'];
+  var TOTAL = QUESTIONS.length; // 20
+
+  /* ---------------- 상태 ---------------- */
+  var state = {
+    name: '',
+    idx: 0,
+    answers: new Array(TOTAL).fill(null) // 0~3 (0 = 매우 그렇다)
+  };
+
+  var result = null;        // { type, meta, axes }
+  var resultDataUrl = '';
+  var resultBlob = null;
+  var resultObjectUrl = '';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var toastTimer = null;
+
+  /* ---------------- 공통 유틸 ---------------- */
+  function tint(hex, amount) {
+    var n = parseInt(hex.replace('#', ''), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, bl = n & 255;
+    r = Math.round(r + (255 - r) * amount);
+    g = Math.round(g + (255 - g) * amount);
+    bl = Math.round(bl + (255 - bl) * amount);
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showScreen(id) {
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) screens[i].classList.remove('active');
+    $(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- 시작 화면 ---------------- */
+  $('shareUrl').textContent = APP_SHORT;
+
+  function startQuiz() {
+    var input = $('nameInput');
+    var name = (input.value || '').replace(/\s+/g, ' ').trim();
+    if (!name) {
+      $('nameError').hidden = false;
+      input.focus();
+      return;
+    }
+    if (name.length > 12) name = name.slice(0, 12);
+    $('nameError').hidden = true;
+    state.name = name;
+    state.idx = 0;
+    state.answers = new Array(TOTAL).fill(null);
+    renderQuestion();
+    showScreen('screen-quiz');
+  }
+
+  $('btnStart').addEventListener('click', startQuiz);
+  $('nameInput').addEventListener('input', function () { $('nameError').hidden = true; });
+  $('nameInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); startQuiz(); }
+  });
+
+  $('btnCopyLink').addEventListener('click', function () {
+    copyText(APP_URL).then(function (ok) {
+      toast(ok ? '검사 링크를 복사했어요. 친구에게 붙여넣어 보내 보세요.' : '복사가 안 되면 주소창의 링크를 복사해 주세요.');
+    });
+  });
+
+  /* ---------------- 검사 화면 ---------------- */
+  function renderQuestion() {
+    var i = state.idx;
+    var q = QUESTIONS[i];
+
+    $('qCount').textContent = (i + 1) + ' / ' + TOTAL;
+    var pct = Math.round(((i + 1) / TOTAL) * 100);
+    $('qPct').textContent = pct + '%';
+    $('qBar').style.width = pct + '%';
+    var bar = document.querySelector('.progress');
+    bar.setAttribute('aria-valuenow', String(i + 1));
+
+    $('qNum').textContent = 'Q' + (i + 1);
+    $('qText').textContent = q.text;
+
+    var box = $('qOptions');
+    box.innerHTML = '';
+    OPTIONS.forEach(function (label, value) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option' + (state.answers[i] === value ? ' selected' : '');
+      btn.setAttribute('data-value', String(value));
+      btn.setAttribute('aria-pressed', state.answers[i] === value ? 'true' : 'false');
+      btn.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + label + '</span>';
+      btn.addEventListener('click', function () { choose(value); });
+      box.appendChild(btn);
+    });
+
+    $('btnPrev').disabled = i === 0;
+    $('btnPrev').style.opacity = i === 0 ? '.45' : '1';
+  }
+
+  var advancing = false;
+
+  function choose(value) {
+    if (advancing) return;
+    state.answers[state.idx] = value;
+
+    var opts = $('qOptions').querySelectorAll('.option');
+    for (var k = 0; k < opts.length; k++) {
+      var on = Number(opts[k].getAttribute('data-value')) === value;
+      opts[k].classList.toggle('selected', on);
+      opts[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    advancing = true;
+    setTimeout(function () {
+      advancing = false;
+      if (state.idx < TOTAL - 1) {
+        state.idx += 1;
+        renderQuestion();
+      } else {
+        finish();
+      }
+    }, 170);
+  }
+
+  $('btnPrev').addEventListener('click', function () {
+    if (state.idx > 0) {
+      state.idx -= 1;
+      renderQuestion();
+    }
+  });
+
+  /* ---------------- 채점 ---------------- */
+  function score() {
+    var sums = { EI: 0, SN: 0, TF: 0, JP: 0 };
+    for (var i = 0; i < TOTAL; i++) {
+      var q = QUESTIONS[i];
+      var v = state.answers[i];
+      if (v === null || v === undefined) v = 1.5; // 남은 문항이 있으면 중립
+      sums[q.axis] += (q.dir === 1) ? (3 - v) : v;
+    }
+    var axes = AXES.map(function (ax) {
+      var s = sums[ax.key];               // 0 ~ 15 (5문항 × 0~3)
+      var pct = Math.round((s / 15) * 100); // 왼쪽 지표 비율
+      return {
+        key: ax.key,
+        left: ax.left, right: ax.right,
+        leftName: ax.leftName, rightName: ax.rightName,
+        leftPct: pct,
+        rightPct: 100 - pct,
+        dominant: s >= 8 ? ax.left : ax.right  // 15점 만점이라 동점이 나오지 않음
+      };
+    });
+    return {
+      type: axes.map(function (x) { return x.dominant; }).join(''),
+      axes: axes
+    };
+  }
+
+  /* ---------------- 결과 화면 ---------------- */
+  function finish() {
+    var s = score();
+    var meta = TYPES[s.type];
+    result = { type: s.type, meta: meta, axes: s.axes };
+
+    var root = document.documentElement.style;
+    root.setProperty('--accent', meta.color);
+    root.setProperty('--accent-2', tint(meta.color, 0.28));
+    root.setProperty('--accent-soft', tint(meta.color, 0.92));
+
+    $('rName').textContent = state.name;
+    $('rEmoji').textContent = meta.emoji;
+    $('rType').textContent = s.type;
+    $('rNick').textContent = meta.nick;
+    $('rDesc').textContent = meta.desc;
+    $('rMatch').textContent = meta.match;
+
+    var list = $('rStrengths');
+    list.innerHTML = '';
+    meta.strengths.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      list.appendChild(li);
+    });
+
+    var axesBox = $('rAxes');
+    axesBox.innerHTML = '';
+    s.axes.forEach(function (ax) {
+      var wl = Math.min(94, Math.max(6, ax.leftPct));
+      var wr = 100 - wl;
+      var leftOn = ax.leftPct >= ax.rightPct;
+      var el = document.createElement('div');
+      el.className = 'axis';
+      el.innerHTML =
+        '<div class="axis-head">' +
+          '<span class="' + (leftOn ? 'on' : '') + '">' + ax.leftName + ' ' + ax.left + '</span>' +
+          '<span class="' + (!leftOn ? 'on' : '') + '">' + ax.right + ' ' + ax.rightName + '</span>' +
+        '</div>' +
+        '<div class="axis-track">' +
+          '<span style="width:' + wl + '%;background:' + (leftOn ? 'var(--accent)' : '#E4DCD2') + '"></span>' +
+          '<span style="width:' + wr + '%;background:' + (!leftOn ? 'var(--accent)' : '#E4DCD2') + '"></span>' +
+        '</div>' +
+        '<div class="axis-pct">' +
+          '<span class="' + (leftOn ? 'on' : '') + '">' + ax.leftPct + '%</span>' +
+          '<span class="' + (!leftOn ? 'on' : '') + '">' + ax.rightPct + '%</span>' +
+        '</div>';
+      axesBox.appendChild(el);
+    });
+
+    drawCard();
+    showScreen('screen-result');
+  }
+
+  /* ---------------- 결과 카드 캔버스 ---------------- */
+  var CARD_W = 1080, CARD_H = 1350;
+
+  function roundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function font(size, weight) {
+    return (weight || '700') + ' ' + size + 'px "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif';
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    var words = text.split(' ');
+    var lines = [];
+    var line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width <= maxWidth || !line) {
+        line = test;
+      } else {
+        lines.push(line);
+        line = words[i];
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawCard() {
+    var canvas = $('cardCanvas');
+    canvas.width = CARD_W;
+    canvas.height = CARD_H;
+    var ctx = canvas.getContext('2d');
+    var meta = result.meta;
+    var accent = meta.color;
+    var name = state.name;
+    var W = CARD_W, H = CARD_H;
+
+    // 배경 그라데이션
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#FFFDF9');
+    bg.addColorStop(0.5, tint(accent, 0.95));
+    bg.addColorStop(1, tint(accent, 0.82));
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 장식 원
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = tint(accent, 0.88);
+    ctx.beginPath(); ctx.arc(1000, 40, 320, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = tint(accent, 0.90);
+    ctx.beginPath(); ctx.arc(30, 1340, 300, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 흰 카드
+    ctx.save();
+    ctx.shadowColor = 'rgba(72, 54, 36, 0.16)';
+    ctx.shadowBlur = 50;
+    ctx.shadowOffsetY = 18;
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, 62, 62, W - 124, H - 124, 46);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+
+    // 상단 라벨
+    try { ctx.letterSpacing = '12px'; } catch (e) {}
+    ctx.font = font(25, '700');
+    ctx.fillStyle = tint(accent, 0.35);
+    ctx.fillText('MBTI 성격 유형 검사', W / 2, 162);
+
+    try { ctx.letterSpacing = '0px'; } catch (e) {}
+
+    // 이름
+    ctx.font = font(44, '700');
+    ctx.fillStyle = '#6E6459';
+    ctx.fillText(name + ' 님의 MBTI는', W / 2, 246);
+
+    // 유형 4글자
+    try { ctx.letterSpacing = '10px'; } catch (e) {}
+    ctx.font = font(196, '900');
+    ctx.fillStyle = accent;
+    ctx.fillText(result.type, W / 2 + 5, 468);
+    try { ctx.letterSpacing = '0px'; } catch (e) {}
+
+    // 별명
+    ctx.font = font(42, '700');
+    ctx.fillStyle = '#3B342D';
+    ctx.fillText(meta.emoji + '  ' + meta.nick, W / 2, 566);
+
+    // 요약 문구
+    ctx.font = font(31, '500');
+    ctx.fillStyle = '#8B8074';
+    var sumLines = wrapText(ctx, '“' + meta.summary + '”', 800).slice(0, 2);
+    var sy = 646;
+    sumLines.forEach(function (line) {
+      ctx.fillText(line, W / 2, sy);
+      sy += 44;
+    });
+
+    // 구분선
+    ctx.strokeStyle = tint(accent, 0.55);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 140, 726);
+    ctx.lineTo(W / 2 + 140, 726);
+    ctx.stroke();
+
+    // 4개 지표 막대
+    var barX = 120, barW = W - 240; // 120 ~ 960
+    var rowTop = 758, rowGap = 88;
+    for (var i = 0; i < result.axes.length; i++) {
+      var ax = result.axes[i];
+      var y0 = rowTop + i * rowGap;
+      var leftOn = ax.leftPct >= ax.rightPct;
+
+      ctx.font = font(28, '700');
+      ctx.textAlign = 'left';
+      ctx.fillStyle = leftOn ? accent : '#A2968A';
+      ctx.fillText(ax.leftName + '  ' + ax.left, barX, y0);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = leftOn ? '#A2968A' : accent;
+      ctx.fillText(ax.right + '  ' + ax.rightName, barX + barW, y0);
+
+      // 트랙
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#F0EAE2';
+      roundRect(ctx, barX, y0 + 14, barW, 18, 9);
+      ctx.fill();
+
+      // 채워진 부분 (우세한 쪽)
+      var wl = Math.min(0.94, Math.max(0.06, ax.leftPct / 100));
+      var fillW = barW * (leftOn ? wl : 1 - wl);
+      ctx.fillStyle = accent;
+      ctx.save();
+      roundRect(ctx, barX, y0 + 14, barW, 18, 9);
+      ctx.clip();
+      if (leftOn) {
+        ctx.fillRect(barX, y0 + 14, fillW, 18);
+      } else {
+        ctx.fillRect(barX + barW - fillW, y0 + 14, fillW, 18);
+      }
+      ctx.restore();
+
+      // 퍼센트
+      ctx.font = font(25, '700');
+      ctx.textAlign = 'left';
+      ctx.fillStyle = leftOn ? accent : '#B6AB9F';
+      ctx.fillText(ax.leftPct + '%', barX, y0 + 62);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = leftOn ? '#B6AB9F' : accent;
+      ctx.fillText(ax.rightPct + '%', barX + barW, y0 + 62);
+    }
+
+    // 잘 맞는 유형
+    ctx.textAlign = 'center';
+    ctx.font = font(26, '600');
+    ctx.fillStyle = '#A2968A';
+    ctx.fillText('잘 맞는 유형  ' + meta.match, W / 2, 1128);
+
+    // 푸터
+    ctx.strokeStyle = '#EDE6DE';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(120, 1166);
+    ctx.lineTo(W - 120, 1166);
+    ctx.stroke();
+
+    ctx.font = font(29, '700');
+    ctx.fillStyle = accent;
+    ctx.fillText(APP_SHORT, W / 2, 1210);
+
+    ctx.font = font(23, '500');
+    ctx.fillStyle = '#B6AB9F';
+    ctx.fillText('친구에게 링크를 보내 결과를 비교해 보세요', W / 2, 1248);
+
+    // 이미지 미리보기 + 저장/공유용 데이터
+    resultDataUrl = canvas.toDataURL('image/png');
+    $('resultImg').src = resultDataUrl;
+
+    if (resultObjectUrl) { URL.revokeObjectURL(resultObjectUrl); resultObjectUrl = ''; }
+    resultBlob = null;
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        resultBlob = blob;
+        resultObjectUrl = URL.createObjectURL(blob);
+      }, 'image/png');
+    }
+  }
+
+  /* ---------------- 저장 / 공유 ---------------- */
+  $('btnSave').addEventListener('click', function () {
+    if (!resultDataUrl) return;
+    var href = resultObjectUrl || resultDataUrl;
+    var safeName = (state.name || '나').replace(/[\\/:*?"<>|]/g, '').slice(0, 12);
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = 'MBTI_' + result.type + '_' + safeName + '.png';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast('이미지를 저장했어요. 사진첩이나 다운로드 폴더를 확인해 보세요.');
+  });
+
+  $('btnShare').addEventListener('click', function () {
+    if (!result) return;
+    var text = state.name + ' 님의 MBTI는 ' + result.type + ' ' + result.meta.nick + ' ' + result.meta.emoji + '\n나도 검사해 보기 → ' + APP_URL;
+    var file = null;
+    try {
+      if (resultBlob) file = new File([resultBlob], 'MBTI_' + result.type + '.png', { type: 'image/png' });
+    } catch (e) { file = null; }
+
+    if (navigator.canShare && file && navigator.canShare({ files: [file] }) && navigator.share) {
+      navigator.share({ files: [file], text: text }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        toast('공유 창을 열지 못했어요. 결과 이미지를 저장해 보내 보세요.');
+      });
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({ title: 'MBTI 성격 유형 검사', text: text, url: APP_URL }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        toast('공유 창을 열지 못했어요. 검사 링크를 복사해 보내 보세요.');
+      });
+      return;
+    }
+    copyText(text).then(function (ok) {
+      toast(ok ? '이 브라우저는 공유를 지원하지 않아 결과 문구를 복사했어요.' : '이 브라우저는 공유를 지원하지 않아요. 이미지를 저장해 보내 주세요.');
+    });
+  });
+
+  $('btnCopyResult').addEventListener('click', function () {
+    copyText(APP_URL).then(function (ok) {
+      toast(ok ? '검사 링크를 복사했어요.' : '복사가 안 되면 주소창의 링크를 복사해 주세요.');
+    });
+  });
+
+  $('btnRestart').addEventListener('click', function () {
+    state.idx = 0;
+    state.answers = new Array(TOTAL).fill(null);
+    renderQuestion();
+    showScreen('screen-quiz');
+  });
+
+  // 첫 화면 준비
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
